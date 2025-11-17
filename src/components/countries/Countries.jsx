@@ -1,12 +1,18 @@
+
 import { use } from "react"
 
+import Country from "../Country/Country";
+import './countries.css'
  export default function Countries({Data}){
 
     const AllData=use(Data);
-    //console.log(AllData.countries);
+    const AllCountries=AllData.countries;
+    //console.log(AllCountries)
     return(
-        <div>
-            <h2>Name:</h2>
+        <div className='card'>
+            {
+                AllCountries.map(country=><Country country={country}></Country>)
+            }
         </div>
     )
 }
